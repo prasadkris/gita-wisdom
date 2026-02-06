@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhagavad Gita - Divine Wisdom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0a0a12;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+    opacity: 0;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; }
+    to { opacity: var(--max-op); }
+  }
+
+  .card-container {
+    perspective: 1200px;
+    z-index: 1;
+  }
+
+  .card {
+    position: relative;
+    width: 340px;
+    min-height: 520px;
+    border-radius: 18px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(160deg, #1a1028 0%, #0f0c1a 40%, #1a1028 100%);
+    border: 1px solid rgba(196, 164, 105, 0.3);
+    box-shadow:
+      0 0 40px rgba(196, 164, 105, 0.08),
+      0 0 80px rgba(120, 80, 200, 0.05),
+      inset 0 0 60px rgba(0, 0, 0, 0.4);
+    animation: cardAppear 1s ease-out forwards;
+    opacity: 0;
+    transform: rotateY(-8deg) rotateX(4deg) scale(0.9);
+  }
+
+  @keyframes cardAppear {
+    to {
+      opacity: 1;
+      transform: rotateY(0) rotateX(0) scale(1);
+    }
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(196, 164, 105, 0.15);
+    pointer-events: none;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(196, 164, 105, 0.08);
+    pointer-events: none;
+  }
+
+  .corner-ornament {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    opacity: 0.3;
+  }
+
+  .corner-ornament::before,
+  .corner-ornament::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(135deg, #c4a469, transparent);
+  }
+
+  .corner-ornament::before { width: 20px; height: 1px; }
+  .corner-ornament::after { width: 1px; height: 20px; }
+
+  .corner-tl { top: 18px; left: 18px; }
+  .corner-tr { top: 18px; right: 18px; transform: scaleX(-1); }
+  .corner-bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+  .corner-br { bottom: 18px; right: 18px; transform: scale(-1); }
+
+  .symbol {
+    font-size: 42px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 12px rgba(196, 164, 105, 0.4));
+    animation: symbolGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes symbolGlow {
+    from { filter: drop-shadow(0 0 8px rgba(196, 164, 105, 0.3)); }
+    to { filter: drop-shadow(0 0 20px rgba(196, 164, 105, 0.6)); }
+  }
+
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c4a469, transparent);
+    margin: 14px 0;
+  }
+
+  .quote {
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.75;
+    color: #e8dcc8;
+    letter-spacing: 0.02em;
+    max-width: 280px;
+    animation: textFade 1.5s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  @keyframes textFade {
+    to { opacity: 1; }
+  }
+
+  .reference {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 0.65rem;
+    color: #c4a469;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    opacity: 0;
+    animation: textFade 1.5s ease-out 0.8s forwards;
+  }
+
+  .chapter-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    color: rgba(196, 164, 105, 0.5);
+    letter-spacing: 0.15em;
+    margin-top: 6px;
+    font-style: italic;
+    opacity: 0;
+    animation: textFade 1.5s ease-out 1s forwards;
+  }
+
+  .refresh-hint {
+    position: fixed;
+    bottom: 30px;
+    color: rgba(196, 164, 105, 0.25);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  @media (max-width: 400px) {
+    .card {
+      width: 300px;
+      min-height: 460px;
+      padding: 32px 24px;
+    }
+    .quote { font-size: 1.05rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="card-container">
+  <div class="card">
+    <div class="corner-ornament corner-tl"></div>
+    <div class="corner-ornament corner-tr"></div>
+    <div class="corner-ornament corner-bl"></div>
+    <div class="corner-ornament corner-br"></div>
+
+    <div class="symbol" id="symbol"></div>
+    <div class="divider"></div>
+    <p class="quote" id="quote"></p>
+    <div class="divider" style="margin-top: 18px;"></div>
+    <div class="reference" id="reference"></div>
+    <div class="chapter-label" id="chapter-label"></div>
+  </div>
+</div>
+
+<div class="refresh-hint">refresh for new wisdom</div>
+
+<script>
+const quotes = [
+  { text: "You have the right to perform your duty, but you are not entitled to the fruits of your actions.", ref: "Chapter 2, Verse 47", chapter: "Sankhya Yoga" },
+  { text: "The soul is neither born, and nor does it die. It is not that having been it ceases to exist. It is unborn, eternal, ever-existing, and primeval.", ref: "Chapter 2, Verse 20", chapter: "Sankhya Yoga" },
+  { text: "For one who has conquered the mind, the mind is the best of friends; but for one who has failed to do so, the mind will remain the greatest enemy.", ref: "Chapter 6, Verse 6", chapter: "Dhyana Yoga" },
+  { text: "A person can rise through the efforts of their own mind; they can also degrade themselves. Because each person is their own friend or enemy.", ref: "Chapter 6, Verse 5", chapter: "Dhyana Yoga" },
+  { text: "When meditation is mastered, the mind is unwavering like the flame of a lamp in a windless place.", ref: "Chapter 6, Verse 19", chapter: "Dhyana Yoga" },
+  { text: "There is neither this world, nor the world beyond, nor happiness for the one who doubts.", ref: "Chapter 4, Verse 40", chapter: "Jnana Yoga" },
+  { text: "Set your heart upon your work but never on its reward.", ref: "Chapter 2, Verse 47", chapter: "Sankhya Yoga" },
+  { text: "The peace of God is with them whose mind and soul are in harmony, who are free from desire and wrath, who know their own soul.", ref: "Chapter 5, Verse 26", chapter: "Karma Sanyasa Yoga" },
+  { text: "Reshape yourself through the power of your will. Those who have conquered themselves live in peace, alike in cold and heat, pleasure and pain, praise and blame.", ref: "Chapter 6, Verse 7", chapter: "Dhyana Yoga" },
+  { text: "Whatever happened, happened for the good. Whatever is happening, is happening for the good. Whatever will happen, will also happen for the good.", ref: "Chapter 18, Verse 78", chapter: "Moksha Sanyasa Yoga" },
+  { text: "Change is the law of the universe. What you think of as death is indeed life. In one instance you can be a millionaire, and in the next you can be steeped in poverty.", ref: "Chapter 2, Verse 22", chapter: "Sankhya Yoga" },
+  { text: "The wise see that there is action in the midst of inaction and inaction in the midst of action. Their consciousness is unified, and every act is done with complete awareness.", ref: "Chapter 4, Verse 18", chapter: "Jnana Yoga" },
+  { text: "He who has no attachments can really love others, for his love is pure and divine.", ref: "Chapter 2, Verse 64", chapter: "Sankhya Yoga" },
+  { text: "I am the beginning, middle, and end of all creation.", ref: "Chapter 10, Verse 20", chapter: "Vibhuti Yoga" },
+  { text: "Among all things I am the seed. There is no creature, moving or unmoving, that can exist without me.", ref: "Chapter 10, Verse 39", chapter: "Vibhuti Yoga" },
+  { text: "Whenever dharma declines and the purpose of life is forgotten, I manifest myself on earth.", ref: "Chapter 4, Verse 7", chapter: "Jnana Yoga" },
+  { text: "Those who eat too much or eat too little, who sleep too much or sleep too little, will not succeed in meditation. But those who are temperate in eating and sleeping, work and recreation, will come to the end of sorrow through meditation.", ref: "Chapter 6, Verse 16", chapter: "Dhyana Yoga" },
+  { text: "What the outstanding person does, others will try to do. The standards such people create will be followed by the whole world.", ref: "Chapter 3, Verse 21", chapter: "Karma Yoga" },
+  { text: "Fear not what is not real, never was and never will be. What is real, always was and cannot be destroyed.", ref: "Chapter 2, Verse 16", chapter: "Sankhya Yoga" },
+  { text: "The power of God is with you at all times; through the activities of mind, senses, breathing, and emotions; and is constantly doing all the work using you as a mere instrument.", ref: "Chapter 5, Verse 14", chapter: "Karma Sanyasa Yoga" },
+  { text: "No one who does good work will ever come to a bad end, either here or in the world to come.", ref: "Chapter 6, Verse 40", chapter: "Dhyana Yoga" },
+  { text: "From anger comes delusion; from delusion, the loss of memory; from the loss of memory, the destruction of intelligence; and from the destruction of intelligence one is ruined.", ref: "Chapter 2, Verse 63", chapter: "Sankhya Yoga" },
+  { text: "Perform all your actions with mind concentrated on the Divine, renouncing attachment and looking upon success and failure with an equal eye.", ref: "Chapter 2, Verse 48", chapter: "Sankhya Yoga" },
+  { text: "There has never been a time when you and I have not existed, nor will there be a time when we will cease to exist.", ref: "Chapter 2, Verse 12", chapter: "Sankhya Yoga" },
+  { text: "I am time, the destroyer of all. I have come to consume the world.", ref: "Chapter 11, Verse 32", chapter: "Vishwarupa Darshana Yoga" },
+  { text: "The mind acts like an enemy for those who do not control it.", ref: "Chapter 6, Verse 6", chapter: "Dhyana Yoga" },
+  { text: "As a strong wind sweeps away a boat on the water, even one of the roaming senses on which the mind focuses can carry away a person's intelligence.", ref: "Chapter 2, Verse 67", chapter: "Sankhya Yoga" },
+  { text: "Calmness, gentleness, silence, self-restraint, and purity: these are the disciplines of the mind.", ref: "Chapter 17, Verse 16", chapter: "Shraddhatraya Vibhaga Yoga" },
+  { text: "One who sees inaction in action, and action in inaction, is intelligent among men.", ref: "Chapter 4, Verse 18", chapter: "Jnana Yoga" },
+  { text: "Deliver yourself by yourself. Do not degrade yourself. For the self alone is the friend of the self, and the self alone is the enemy of the self.", ref: "Chapter 6, Verse 5", chapter: "Dhyana Yoga" },
+];
+
+const symbols = ["\u0950", "\u2638", "\u0950", "\u2638", "\u0950"];
+
+const pick = quotes[Math.floor(Math.random() * quotes.length)];
+const sym = symbols[Math.floor(Math.random() * symbols.length)];
+
+document.getElementById("symbol").textContent = sym;
+document.getElementById("quote").textContent = `\u201C${pick.text}\u201D`;
+document.getElementById("reference").textContent = pick.ref;
+document.getElementById("chapter-label").textContent = pick.chapter;
+
+// stars
+const starsEl = document.getElementById("stars");
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement("div");
+  s.className = "star";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.setProperty("--dur", (2 + Math.random() * 4) + "s");
+  s.style.setProperty("--max-op", (0.3 + Math.random() * 0.7).toString());
+  s.style.animationDelay = Math.random() * 4 + "s";
+  s.style.width = s.style.height = (1 + Math.random() * 2) + "px";
+  starsEl.appendChild(s);
+}
+</script>
+</body>
+</html>
